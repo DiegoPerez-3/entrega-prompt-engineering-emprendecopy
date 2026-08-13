@@ -116,9 +116,11 @@ if enviar:
                 st.write(resultado.llamada_accion)
                 
                 st.markdown("### Palabras clave y hashtags")
-                # Se combinan visualmente tal como requiere el plan maestro
-                tags_combinados = resultado.palabras_clave + resultado.hashtags
-                st.write(" ".join(tags_combinados))
+                st.markdown("**Palabras clave:**")
+                st.write(", ".join(resultado.palabras_clave))
+                
+                st.markdown("**Hashtags:**")
+                st.write(" ".join(resultado.hashtags))
                 
                 with st.expander("Información de la consulta"):
                     st.write(f"Tokens de entrada: {uso.prompt_tokens}")
