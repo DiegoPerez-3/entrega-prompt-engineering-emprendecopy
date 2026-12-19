@@ -1,28 +1,19 @@
 # EmprendeCopy
 
-Textos que ayudan a vender. EmprendeCopy es una aplicación web para generar contenido comercial en español (títulos, descripciones, publicaciones, llamadas a la acción, palabras clave y hashtags) dirigido a emprendedores que venden productos o servicios por internet.
+A Streamlit app that drafts Spanish marketing copy for a product or service. The form collects the audience, channel and tone. The result includes a title, description, keywords and hashtags for review.
 
-## Funcionalidades
-- Generación de contenido con un solo clic.
-- Soporte para productos y servicios.
-- Adaptación a diferentes plataformas y tonos de comunicación.
+## Handling incomplete output
 
-## Tecnologías
-- Python 3.10+
-- Streamlit
-- Groq (openai/gpt-oss-20b)
-- Pydantic
-- python-dotenv
+I use a structured response from Groq and validate the fields with [a Pydantic model](generar.py). For example, the model adds a missing `#` to a hashtag and rejects a list made up entirely of blank entries.
 
-## Requisitos
-Ver `requirements.txt`.
+The [seven validation tests](tests/test_modelos.py) exercise the model with local data. They do not measure the quality of generated copy.
 
-## Ejecución local
-1. Crear un entorno virtual: `python -m venv .venv`
-2. Activar el entorno virtual: `.venv\Scripts\Activate.ps1`
-3. Instalar dependencias: `pip install -r requirements.txt`
-4. Copiar `.env.example` a `.env` y colocar una API Key válida en `GROQ_API_KEY`
-5. Ejecutar la aplicación: `streamlit run app.py`
+## Run locally
 
-## Autor
-Diego Javier Pérez
+Use Python 3.10 or later in a virtual environment. Copy [.env.example](.env.example) to `.env` and set `GROQ_API_KEY` to enable generation.
+
+```sh
+python -m pip install -r requirements.txt
+python -m pytest tests/test_modelos.py
+python -m streamlit run app.py
+```
